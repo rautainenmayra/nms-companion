@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>NMS Companion 6.2</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>NMS Companion 6.3</title><style>
 :root{font-family:system-ui,-apple-system,sans-serif;color:#eaf0fa;background:#0b1220}*{box-sizing:border-box}body{margin:0}header{padding:20px 16px;background:#14223a;border-bottom:1px solid #33445d}h1{margin:0;font-size:1.5rem}h2{font-size:1.1rem}small,.muted{color:#9db0cb}main{max-width:1000px;margin:auto;padding:16px}.panel{background:#152238;border:1px solid #33445d;border-radius:14px;padding:16px;margin-bottom:16px}input,select,button,textarea{font:inherit;border-radius:9px;padding:10px;background:#0d192a;color:#fff;border:1px solid #4b6281;max-width:100%}button{cursor:pointer;background:#2761a2;border:0;font-weight:600}button:disabled{opacity:.5}button.secondary{background:#344963}button.danger{background:#8d303a}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.grow{flex:1;min-width:160px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.item{background:#0e192c;border:1px solid #33445d;border-radius:10px;padding:12px}.item b{display:block}.item .qty{font-size:1.3rem;color:#8fc5ff}label{display:block;margin:8px 0 4px}.hidden{display:none!important}.warn{color:#ffce7a}.good{color:#86e2af}.error{color:#ff9999}dialog{background:#17243a;color:#fff;border:1px solid #526985;border-radius:14px;width:min(680px,94vw);max-height:85vh}dialog::backdrop{background:#000a}textarea{width:100%;min-height:120px}#status{margin-top:10px;min-height:20px}#previewList{max-height:40vh;overflow:auto}.hint{font-size:.87rem;color:#aebdd1}hr{border:0;border-top:1px solid #33445d;margin:16px 0}
 main{max-width:1700px}.workspace{display:grid;grid-template-columns:minmax(400px,680px) minmax(0,1fr);gap:16px;align-items:start}.workspace>.panel{min-width:0}.needs-panel{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}.needs-panel #needList{display:flex;flex-direction:column}.needs-panel #needQty{width:85px!important}.item{position:relative}.inventory-card{padding-right:45px;touch-action:pan-y;user-select:none;-webkit-user-select:none}.inventory-card:focus-visible{outline:2px solid #90c6ff}.item-menu{display:none!important;position:absolute;right:7px;top:7px;padding:4px 9px;background:#263d5b;border:1px solid #526985;border-radius:8px;font-size:1.1rem;line-height:1.3}.priority-critical{border-left:5px solid #ff6874;background:#291d2d}.priority-high{border-left:5px solid #ffc46a;background:#282536}.priority-needed{border-left:5px solid #82c5ff}.priority-tag{font-size:.76rem;font-weight:700;margin-top:7px}.priority-critical .priority-tag{color:#ff9da4}.priority-high .priority-tag{color:#ffd58f}.priority-needed .priority-tag{color:#a5d7ff}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.78rem;color:#c4d1e4;margin:9px 0}.legend span{white-space:nowrap}.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px}.needs-panel .item{padding:10px}@media(max-width:950px){.workspace{grid-template-columns:minmax(0,1fr)}.needs-panel{position:static;max-height:none}.needs-panel #needList{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
 
@@ -42,10 +42,10 @@ main{max-width:1700px}.workspace{display:grid;grid-template-columns:minmax(400px
 #needSuggestions582 [role=option]{color:#17233a;background:#f8fafc;padding:10px 12px;min-height:44px;display:flex;align-items:center;border-radius:5px;cursor:pointer;overflow-wrap:anywhere;line-height:1.35}
 #needSuggestions582 [role=option]:hover,#needSuggestions582 [role=option][aria-selected=true]{background:#194b82;color:#fff}
 </style></head><body>
-<header><h1>🚀 NMS Companion <small>6.2</small></h1><div class="muted">No Man's Sky inventory · Cloud sync · ChatGPT updates</div></header><main>
+<header><h1>🚀 NMS Companion <small>6.3</small></h1><div class="muted">No Man's Sky inventory · Cloud sync · ChatGPT updates</div></header><main>
 
 <style>
-#bridge{border:1px solid #335571;background:linear-gradient(115deg,#162d45,#111d30);margin-bottom:16px}
+#bridge [hidden]{display:none!important}#bridge{border:1px solid #335571;background:linear-gradient(115deg,#162d45,#111d30);margin-bottom:16px}
 #bridge summary{cursor:pointer;font-weight:650;padding:9px 0}
 #bridge .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}
 #bridge .stats div{padding:10px;border-radius:10px;background:#0b182c;color:#a6bbd1;font-size:.81rem}
@@ -62,9 +62,9 @@ main{max-width:1700px}.workspace{display:grid;grid-template-columns:minmax(400px
 </style>
 <section class="panel" id="bridge"><h2>Commander dashboard</h2>
 <div id="dash61"></div>
-<details id="nomPanel"><summary>Steam · Live inventory</summary>
-<p class="hint">Follow the latest disk save while playing. Choose the folder starting with st_ in <code>%AppData%\HelloGames\NMS</code>. Keep this tab open. Checks run about every 10 seconds when active and again when you return.</p>
-<div class="row"><select id="slot62" aria-label="Game slot"></select><button id="watch62">Watch folder</button><button class="secondary" id="now62" disabled>Check now</button><button class="secondary" id="stop62" disabled>Stop</button></div>
+<details id="nomPanel"><summary>Steam · Live inventory<span id="badge63" style="color:#8edfc8"></span></summary>
+<p class="hint">Follow the latest disk save while playing. Choose <code>%USERPROFILE%\NMS-Live</code> once. This browser remembers the folder and slot. When you return, monitoring resumes if read access is still allowed. If prompted, use Resume. Your Windows mirror can keep copying while the browser is closed.</p>
+<div class="row"><select id="slot62" aria-label="Game slot"></select><button id="resume63" hidden>Resume</button><button id="watch62">Watch folder</button><button class="secondary" id="now62" disabled>Check now</button><button class="secondary" id="stop62" disabled>Stop</button><button id="forget63" class="secondary" hidden>Forget folder</button></div><div class="hint" id="info63"></div>
 <p id="status62" role="status">Monitoring off</p>
 <details><summary>Open a single .hg or NomNom .json instead</summary><input type="file" id="nomFile" accept=".hg,.json,application/json"></details>
 <p class="hint">Expand a location to see the latest saved quantities. Review and apply to sync selected locations to the cloud. Empty locations are unchecked by default.</p>
@@ -164,6 +164,7 @@ function openEditor(i){editing=i;const it=items[i]||{name:'',qty:1,location:'exo
 $('editLoc').innerHTML=locations.map(l=>'<option value="'+l+'">'+l+'</option>').join('');$('location').onchange=render;$('smartFilter').onchange=render;$('search').oninput=render;$('inventorySort').onchange=render;$('needSort').onchange=renderNeeds;$('add').onclick=()=>openEditor(-1);$('cancelEdit').onclick=()=>$('editor').close();
 $('editorForm').onsubmit=async e=>{e.preventDefault();const name=$('editName').value.trim(),qty=Number($('editQty').value),location=$('editLoc').value,notes=$('editNotes').value;if(!name||!Number.isSafeInteger(qty)||qty<0||qty>999999999)return alert('Check name and quantity');if(inventorySignature(items)!==editorOriginalSignature)return alert('Inventory changed. Close and reopen the editor.');const next=items.map(x=>({...x}));const match=next.findIndex((x,i)=>i!==editing&&x.location===location&&x.name.toLowerCase()===name.toLowerCase());if(match>=0)return alert('This item already exists in that location');const item={name,qty,location,notes};if(editorOriginal?.gameId&&editorOriginal.name===name)item.gameId=editorOriginal.gameId;if(editing>=0)next[editing]=item;else next.push(item);try{await save(next,{expected:editorOriginalSignature});$('editor').close();}catch(e){alert(e.message);}};
 $('deleteItem').onclick=async()=>{if(editing<0||!confirm('Delete this item?'))return;try{if(inventorySignature(items)!==editorOriginalSignature)throw Error('Inventory changed; reopen the editor.');await save(items.filter((_,i)=>i!==editing),{expected:editorOriginalSignature});$('editor').close();}catch(e){alert(e.message);}};
+let onAccount63=()=>{};
 let profile61=null,profileRaw61='',cloudTime61=0,preview61=null;
 function el61(parent,tag,text='',cls=''){
  const e=document.createElement(tag);e.className=cls;e.textContent=text;parent.append(e);return e;
@@ -291,7 +292,7 @@ function stopWatch(){
  generation++;clearInterval(timer);folder=null;previous='';shownStamp=0;slot.disabled=false;stop.disabled=now.disabled=true;
  status62.textContent='Monitoring off'
 }
-stop.onclick=stopWatch;
+
 function show62(a,keep){
  const checks=new Map(keep?choices.map(c=>[c.location,[c.box.checked,c.entries.length]]):[]);
  reset();
@@ -316,7 +317,7 @@ async function scan62(force=false){
     candidates.push({handle,file})
    }catch(e){if(e.name!=='NotFoundError')throw e}
   }
-  if(!candidates.length)throw Error('No saves for this slot. Select the st_… folder.');
+  if(!candidates.length)throw Error('No saves for this slot. Check NMS-Live and the selected slot.');
   const signature=candidates.map(({file:f})=>[f.name,f.lastModified,f.size].join('/')).join('|');
   if(!force&&previous===signature)return;
   await new Promise(resolve=>setTimeout(resolve,950));
@@ -336,28 +337,112 @@ async function scan62(force=false){
   status62.textContent='Monitoring · '+best.name+' · Save '+date61(best.stamp*1000)+' · Local view only';
  }catch(e){
   if(token!==generation)return;
-  if(e.name==='NotAllowedError'){stopWatch();status62.textContent='Read access ended. Select folder again.';return}
+  if(e.name==='NotAllowedError'){permission63();return}
   previous='';status62.textContent='Waiting for a complete save · '+e.message+' · Retrying. Previous view may be outdated.';btn.disabled=true
- }finally{busy=false}
+ }finally{busy=false;if(folder&&token!==generation)scan62(true)}
 }
+const resume=$('resume63'),forget=$('forget63'),info=$('info63'),badge=$('badge63');
+let stored=null,accountKey=null,revision=0;
+function disk63(action,key,value){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open('NMSCompanionFolder63',1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('folders');
+  req.onerror=()=>reject(req.error);
+  req.onsuccess=()=>{
+   const db=req.result;
+   try{
+    const tx=db.transaction('folders',action==='get'?'readonly':'readwrite');
+    const store=tx.objectStore('folders');
+    const op=action==='get'?store.get(key):action==='put'?store.put(value,key):store.delete(key);
+    tx.oncomplete=()=>resolve(op.result);tx.onabort=()=>reject(tx.error)
+   }catch(e){reject(e)}finally{db.close()}
+  }
+ })
+}
+function controls63(){
+ resume.hidden=!stored||!!folder;forget.hidden=!stored;
+ badge.textContent=folder?' · Monitoring':stored?' · Resume':'';
+ watch.textContent=stored?'Change folder':'Watch folder';
+}
+async function remember63(active){
+ if(!stored||!accountKey)return;
+ const record=stored={dir:stored.dir,slot:Number(slot.value),active};
+ const key=accountKey;
+ info.textContent='Saving folder selection…';
+ try{
+  await disk63('put',key,record);
+  if(stored===record)info.textContent='Remembered in this browser · '+record.dir.name+' · Slot '+record.slot+(active?'':' · paused')
+ }catch(e){
+  if(stored===record)info.textContent='Browser could not save this folder. Selection lasts only for this tab.'
+ }
+}
+function connect63(dir){
+ stopWatch();reset();folder=dir;slot.disabled=true;now.disabled=stop.disabled=false;
+ stored={dir,slot:Number(slot.value),active:true};
+ controls63();status62.textContent='Checking save files…';
+ timer=setInterval(()=>scan62(),10000);scan62(true)
+}
+function permission63(){
+ stopWatch();controls63();$('nomPanel').open=true;
+ status62.textContent='Press Resume to allow read access to the remembered folder.'
+}
+async function restore63(key){
+ const id=++revision;accountKey=key;stopWatch();reset();stored=null;
+ controls63();info.textContent='';watch.disabled=true;
+ try{
+  const rec=await disk63('get',key);
+  if(id!==revision||!rec?.dir||!Number.isInteger(rec.slot)||rec.slot<1||rec.slot>15)return;
+  stored=rec;slot.value=String(rec.slot);
+  info.textContent='Remembered in this browser · '+rec.dir.name+' · Slot '+rec.slot;
+  controls63();
+  if(!rec.active){status62.textContent='Paused · Press Resume to continue.';return}
+  const state=await rec.dir.queryPermission({mode:'read'});
+  if(id!==revision)return;
+  if(state==='granted')connect63(rec.dir);else permission63()
+ }catch(e){
+  if(id===revision){if(stored)permission63();else info.textContent='Folder storage unavailable. Choose a folder for this tab.'}
+ }finally{if(id===revision)watch.disabled=false}
+}
+onAccount63=uid=>restore63(uid?'user:'+uid:'guest');
+watch.disabled=true;
 watch.onclick=async()=>{
  if(!window.showDirectoryPicker){status62.textContent='Use desktop Chrome or Edge over HTTPS, or choose one .hg file below.';return}
+ const id=revision;
  try{
   const dir=await window.showDirectoryPicker({mode:'read',id:'nms-steam'});
-  stopWatch();reset();folder=dir;slot.disabled=true;now.disabled=stop.disabled=false;
-  status62.textContent='Checking save files…';timer=setInterval(()=>scan62(),10000);scan62(true)
+  if(id!==revision)return;
+  ++revision;connect63(dir);await remember63(true)
  }catch(e){if(e.name!=='AbortError')status62.textContent=e.message}
 };
+resume.onclick=async()=>{
+ if(!stored)return;
+ const id=revision,dir=stored.dir;
+ try{
+  const state=await dir.requestPermission({mode:'read'});
+  if(id!==revision)return;
+  if(state!=='granted'){status62.textContent='Read access denied. Use Change folder to select NMS-Live.';return}
+  ++revision;connect63(dir);await remember63(true)
+ }catch(e){if(id===revision)status62.textContent='Unable to resume. Select NMS-Live with Change folder.'}
+};
+stop.onclick=()=>{++revision;stopWatch();controls63();remember63(false)};
+forget.onclick=async()=>{
+ const id=++revision,key=accountKey;
+ stopWatch();reset();stored=null;controls63();info.textContent='';watch.disabled=true;
+ try{await disk63('delete',key);if(id===revision)status62.textContent='Folder forgotten. Your files are unchanged.'}
+ catch(e){if(id===revision)info.textContent='Could not clear the folder selection. Check browser site data.'}
+ finally{if(id===revision)watch.disabled=false}
+};
+window.addEventListener('pageshow',e=>{if(e.persisted&&accountKey)restore63(accountKey)});
 now.onclick=()=>scan62(true);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)scan62(true)});
-window.addEventListener('pagehide',stopWatch);
+window.addEventListener('pagehide',()=>{revision++;stopWatch()});
 $('nomFile').onchange=async e=>{
- const input=e.target,file=input.files[0];stopWatch();reset();if(!file)return;
+ const input=e.target,file=input.files[0];if(!file)return;const ticket=++revision;stopWatch();reset();controls63();remember63(false);
  input.disabled=watch.disabled=true;
  try{
   if(file.size>67108864)throw Error('File too large');
   const a=/\.hg$/i.test(file.name)?steam62(new Uint8Array(await file.arrayBuffer())):JSON.parse((await file.text()).replace(/^\uFEFF/,''));
-  show62(a,false);status62.textContent='One-time read · '+file.name
+  if(ticket!==revision)return;show62(a,false);status62.textContent='One-time read · '+file.name
  }catch(err){reset();msg.textContent='Cannot read file. '+err.message}
  finally{input.disabled=watch.disabled=false;input.value=''}
 };
@@ -449,7 +534,7 @@ $('apply').onclick=async()=>{if(preview61)return apply61();if(!pending)return;if
 function readHash(){const hash=location.hash.slice(1),prefix=hash.startsWith('nms-update=')?'nms-update=':hash.startsWith('nmsupdate=')?'nmsupdate=':null;if(!prefix||hash===hashProcessed)return;hashProcessed=hash;try{let s=hash.slice(prefix.length).replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);const binary=atob(s);const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));preview(JSON.parse(new TextDecoder().decode(bytes)));}catch(e){alert('Could not read update link: '+e.message);}}window.addEventListener('hashchange',readHash);
 $('export').onclick=()=>{const blob=new Blob([JSON.stringify({app:'NMS Companion',version:4,mode:'replace',items},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='nms-companion-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};$('import').onclick=()=>$('file').click();$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{preview(JSON.parse(await f.text()));}catch(err){alert(err.message);}e.target.value='';};$('clear').onclick=async()=>{if(!confirm('Delete ALL inventory items in the cloud?'))return;if(!confirm('Final confirmation: clear inventory on ALL devices?'))return;try{await save([]);}catch(e){alert(e.message);}};
 $('login').onclick=async()=>{try{await signInWithEmailAndPassword(auth,$('email').value.trim(),$('password').value);}catch(e){status(e.message,'error');}};$('register').onclick=async()=>{try{await createUserWithEmailAndPassword(auth,$('email').value.trim(),$('password').value);}catch(e){status(e.message,'error');}};$('logout').onclick=()=>signOut(auth);
-onAuthStateChanged(auth,u=>{if(unsub){unsub();unsub=null;}if(user?.uid&&user.uid!==u?.uid){preview61=null;pending=null;$('previewDialog').close();$('nomFile').value='';$('nomFile').dispatchEvent(new Event('change'))}user=u;history58=[];loaded=false;lastInventoryUpdate=null;load61(null);refreshUndo();items=[];needs=[];smartOverrides={};itemIndex=[];generalNotes='';noteEntries=[];notesDirty=false;$('newNote').value='';renderNotes();render();renderNeeds();$('signedOut').classList.toggle('hidden',!!u);$('signedIn').classList.toggle('hidden',!u);$('userLabel').textContent=u?.email||'';if(!u){status('Sign in to sync inventory');return;}status('Loading cloud inventory…');unsub=onSnapshot(doc(db,'users',u.uid),snapshot=>{history58=Array.isArray(snapshot.data()?.inventoryHistory58)?snapshot.data().inventoryHistory58:[];items=Array.isArray(snapshot.data()?.items)?snapshot.data().items:[];lastInventoryUpdate=snapshot.data()?.lastInventoryUpdate||null;load61(snapshot.data());needs=Array.isArray(snapshot.data()?.needs)?snapshot.data().needs:[];smartOverrides=snapshot.data()?.smartOverrides||{};itemIndex=Array.isArray(snapshot.data()?.itemIndex)?snapshot.data().itemIndex:[];generalNotes=String(snapshot.data()?.generalNotes||'');noteEntries=Array.isArray(snapshot.data()?.noteEntries)?snapshot.data().noteEntries:[];renderNotes();loaded=true;refreshUndo();render();renderNeeds();status('Cloud synced · '+items.length+' items','good');readHash();},e=>{loaded=false;status('Cloud sync error: '+e.message,'error');});});
+onAuthStateChanged(auth,u=>{if(unsub){unsub();unsub=null;}if(user?.uid&&user.uid!==u?.uid){preview61=null;pending=null;$('previewDialog').close();$('nomFile').value='';$('nomPanel').open=false}user=u;onAccount63(u?.uid);history58=[];loaded=false;lastInventoryUpdate=null;load61(null);refreshUndo();items=[];needs=[];smartOverrides={};itemIndex=[];generalNotes='';noteEntries=[];notesDirty=false;$('newNote').value='';renderNotes();render();renderNeeds();$('signedOut').classList.toggle('hidden',!!u);$('signedIn').classList.toggle('hidden',!u);$('userLabel').textContent=u?.email||'';if(!u){status('Sign in to sync inventory');return;}status('Loading cloud inventory…');unsub=onSnapshot(doc(db,'users',u.uid),snapshot=>{history58=Array.isArray(snapshot.data()?.inventoryHistory58)?snapshot.data().inventoryHistory58:[];items=Array.isArray(snapshot.data()?.items)?snapshot.data().items:[];lastInventoryUpdate=snapshot.data()?.lastInventoryUpdate||null;load61(snapshot.data());needs=Array.isArray(snapshot.data()?.needs)?snapshot.data().needs:[];smartOverrides=snapshot.data()?.smartOverrides||{};itemIndex=Array.isArray(snapshot.data()?.itemIndex)?snapshot.data().itemIndex:[];generalNotes=String(snapshot.data()?.generalNotes||'');noteEntries=Array.isArray(snapshot.data()?.noteEntries)?snapshot.data().noteEntries:[];renderNotes();loaded=true;refreshUndo();render();renderNeeds();status('Cloud synced · '+items.length+' items','good');readHash();},e=>{loaded=false;status('Cloud sync error: '+e.message,'error');});});
 
 function downloadJson(name,obj){const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);}
 function sortEntries(entries,mode,isNeeds=false){const copy=[...entries];const countMissing=n=>Math.max(0,Number(n.qty||0)-items.filter(x=>x.name.toLowerCase()===n.name.toLowerCase()).reduce((a,x)=>a+Number(x.qty||0),0));const rank=e=>{const name=e.name.toLowerCase(),info=resourceInfo(e.name),have=items.filter(x=>x.name.toLowerCase()===name).reduce((sum,x)=>sum+Number(x.qty||0),0),need=isNeeds?e:needs.find(x=>x.name.toLowerCase()===name);if(need&&have<Number(need.qty||0))return 0;if(info.level==='critical'&&have<info.target)return 1;if(info.level==='critical')return 2;if(info.level==='high')return 3;if(info.level==='situational')return 4;return 5;};copy.sort((a,b)=>{if(mode==='criticality')return rank(a)-rank(b)||a.name.localeCompare(b.name);if(mode==='qtyDesc')return Number(b.qty||0)-Number(a.qty||0)||a.name.localeCompare(b.name);if(mode==='qtyAsc')return Number(a.qty||0)-Number(b.qty||0)||a.name.localeCompare(b.name);if(mode==='missingDesc'&&isNeeds)return countMissing(b)-countMissing(a)||a.name.localeCompare(b.name);if(mode==='nameDesc')return b.name.localeCompare(a.name);return a.name.localeCompare(b.name);});return copy;}
